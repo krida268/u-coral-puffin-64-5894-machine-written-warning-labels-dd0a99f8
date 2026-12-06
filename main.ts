@@ -1,9 +1,6 @@
-import { mkdirSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
-
-const warningLabel =
-  "WARNING: Side effects include asking me to set a 6 a.m. alarm, then glaring at me like I invented mornings.";
-
-const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-mkdirSync(outputDir, { recursive: true });
-writeFileSync(join(outputDir, "entry.txt"), warningLabel + "\n", "utf8");
+import { mkdirSync as mkDirWarn, writeFileSync as wrFileWarn } from "node:fs";
+const warnOutDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+const warnLine =
+  "WARNING: Human has read one (1) headline and will now confidently correct the journalist who wrote the article.";
+mkDirWarn(warnOutDir, { recursive: true });
+wrFileWarn(`${warnOutDir}/entry.txt`, warnLine + "\n", "utf8");
